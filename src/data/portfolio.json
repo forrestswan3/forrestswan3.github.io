@@ -1,14 +1,14 @@
 {
   "owner": "forrestswan3",
   "author": "Forrest Swan III",
-  "updated": "2026-11-12",
+  "updated": "2026-12-23",
   "projects": [
     {
       "name": "filegate",
       "title": "FileGate — Naming Compliance Auditor + AI Intake",
       "category": "Automation",
       "status": "Maintained",
-      "status_as_of": "2026-10-10",
+      "status_as_of": "2026-12-21",
       "shipped": "2026-09-23",
       "lang": "Python",
       "tagline": "Built and deployed an AI-powered data-governance platform that audits about 67,000 client files against policy and files new documents automatically using LLM field extraction.",
@@ -33,11 +33,12 @@
           "Treated policy as code (versioned JSON ruleset); anything that can't be derived goes to a human review queue instead of being guessed",
           "Ran a root cause analysis on stalled weekly scans: throughput fell from about 178 items/s on the office LAN to about 7 over the VPN. Fixed it with a network gate, incremental commits and explicit failure states, then migrated the job to an always-on host",
           "Production scan: 67,240 items processed in 24 minutes with 0 errors (2026-09-22)",
-          "Human-in-the-loop design: unmatched documents are parked for review, never mis-filed",
+          "Human-in-the-loop design: documents that cannot be matched with confidence go to a marked pending-review folder instead of being guessed",
           "Quality gate: 62 automated tests passing; a 388,000-row database migration verified before go-live",
           "Drove adoption with change-management deliverables: a 33-slide training deck, two narrated videos, a 24-question assessment and two SOPs (2026-09-24)",
           "Added a Scan Dashboard (v1.0 to v1.5, 2026-09-28 to 2026-10-02): a web dashboard plus an on-site sidecar that lets admins batch-rename confidently classified files in place, read client names with AI, limit scans to a two-year activity window and target specific document types",
-          "Intake v1.3 (2026-09-30) added a property-folder picker and dashboard admin roles; scheduled jobs on the always-on host now run headless (2026-10-09)"
+          "Intake v1.3 (2026-09-30) added a property-folder picker and dashboard admin roles; scheduled jobs on the always-on host now run headless (2026-10-09)",
+          "Intake engine v1.6 (2026-12-21): uploads are filed rather than parked. Each one matches an existing client folder, gets a new one named to policy, or goes to a marked pending-review folder; writes are hash-verified, never overwrite, skip exact duplicates and can be undone by batch; 31 intake tests passing at v1.6.2"
         ],
         "notes": [
           "Completed: in production since 2026-09-23. Compliance-rate improvement will be published once rename cycles begin."
@@ -136,14 +137,14 @@
       "demo": null,
       "preview_img": null,
       "source": "private",
-      "last_activity": "2026-10-09"
+      "last_activity": "2026-12-21"
     },
     {
       "name": "uw-triage",
       "title": "UW Triage Engine + Board",
       "category": "Automation",
       "status": "Maintained",
-      "status_as_of": "2026-11-12",
+      "status_as_of": "2026-12-23",
       "shipped": "2026-09-22",
       "lang": "Google Apps Script",
       "tagline": "Automated the underwriting-notice workflow end to end: LLM-powered triage, a web-based work board and two-way Slack integration for accountability and SLA tracking.",
@@ -170,7 +171,11 @@
           "Built two-way Slack integration within platform constraints (polling, since Apps Script can't read Slack signing headers), with every write going through one controlled path",
           "Standardized SLA visibility: one Past Due flag measured in days, plus an end-of-day digest",
           "Regression suites recorded 0 failures at v2.10",
-          "Change management kept pace with the code: SOP, Quick-Reference Guide and narrated training videos revised through Training v1.4 (2026-10-15)"
+          "Change management kept pace with the code: SOP, Quick-Reference Guide and narrated training videos revised through Training v1.4 (2026-10-15)",
+          "Performance rework on the existing platform (v2.36 to v2.37, 2026-11-25): the page, client code and board data now arrive in one server trip instead of three, and closed cards load on request, cutting the first-load payload from 1.30 MB to 0.39 MB (70%)",
+          "Intake reliability (v2.40, 2026-11-30): after an outage of the AI reader, automatic duplicate filing was replaced with a human-confirmed review lane, and a watchdog now alerts by Slack and turns the intake light red when notices arrive unread",
+          "Complete attachments (v2.41, 2026-12-21): every file on a notice email, not only the first PDF, is relayed, filed in Drive and linked on the card; repeated signature logos are filtered out and anything that fails is flagged",
+          "Follow-through tools (v2.39 to v2.42): dated follow-ups with overdue alerts and one-click Slack reminders, each written to the audit log"
         ],
         "metrics": [
           {
@@ -186,8 +191,8 @@
             "label": "Ninety.io scorecard measurables driven by the board"
           },
           {
-            "value": "v2.24",
-            "label": "board release in production (2026-10-22)"
+            "value": "v2.43",
+            "label": "board release in production (2026-12-23)"
           }
         ],
         "flow": [
@@ -255,7 +260,7 @@
       "demo": null,
       "preview_img": null,
       "source": "private",
-      "last_activity": "2026-11-12"
+      "last_activity": "2026-12-23"
     },
     {
       "name": "license-exam-prep",
@@ -1316,7 +1321,7 @@
       "title": "PrintHub — Browser Print Portal",
       "category": "Infrastructure & Ops",
       "status": "Shipped",
-      "status_as_of": "2026-11-11",
+      "status_as_of": "2026-11-18",
       "shipped": "2026-08-28",
       "lang": "Python",
       "tagline": "Built a browser-based print portal that lets any staff device, in the office or remote, upload a document, preview it and send it to any of the agency's network printers, with no drivers or printer setup.",
@@ -1429,14 +1434,14 @@
       "preview": null,
       "preview_img": null,
       "source": "private",
-      "last_activity": "2026-11-11"
+      "last_activity": "2026-11-18"
     },
     {
       "name": "it-department",
       "title": "Establishing the Agency IT Department",
       "category": "Infrastructure & Ops",
       "status": "Maintained",
-      "status_as_of": "2026-10-28",
+      "status_as_of": "2026-11-25",
       "shipped": "2025-11-03",
       "lang": "Operations",
       "tagline": "Built the agency's IT function from the ground up: technology budget, procurement, vendor management, IT service desk, device lifecycle and systems governance.",
@@ -1463,7 +1468,8 @@
           "Designed a tiered IT service desk: an AI support agent as first line (in Slack and a web chat since 2026-10-23), escalating to an IT request form with a 1-business-day response SLA",
           "Built a centralized systems ledger tracking 81 tools; System Administrator for 41",
           "Own onboarding and offboarding, device imaging and a secure wipe, recycle and donation pipeline",
-          "Public website administration (2026-10-26): removed a former vendor's administrator access and stray accounts, upgraded PHP 8.2 to 8.3, cleared Site Health from 3 recommendations to 0, and restored an expired social-feed token"
+          "Public website administration (2026-10-26): removed a former vendor's administrator access and stray accounts, upgraded PHP 8.2 to 8.3, cleared Site Health from 3 recommendations to 0, and restored an expired social-feed token",
+          "Internal application security (2026-11-25): reviewed all 14 Apps Script projects, then restricted maintenance functions on four live web apps to the script owner and retired unused data endpoints, with no change for staff"
         ],
         "stack": [
           "Google Forms",
@@ -1552,7 +1558,7 @@
       "preview": null,
       "preview_img": null,
       "source": "private",
-      "last_activity": "2026-10-28"
+      "last_activity": "2026-11-25"
     },
     {
       "name": "asset-inventory",
@@ -2035,7 +2041,7 @@
       "title": "Team Resources Portal + Quick-Launch Hub",
       "category": "Automation",
       "status": "Maintained",
-      "status_as_of": "2026-11-11",
+      "status_as_of": "2026-11-24",
       "shipped": "2026-09-22",
       "lang": "Google Sites + Apps Script",
       "tagline": "Built the staff portal that fronts every internal tool: a Google Sites intranet with an Apps Script Quick-Launch Hub, full-page app embeds and a shared light/dark theme standard.",
@@ -2134,7 +2140,7 @@
       "demo": null,
       "preview_img": null,
       "source": "none",
-      "last_activity": "2026-11-11"
+      "last_activity": "2026-11-24"
     },
     {
       "name": "documentation-program",
@@ -2803,6 +2809,119 @@
       "last_activity": "2026-11-02"
     },
     {
+      "name": "email-signature-standard",
+      "title": "Staff Email Signature Standard + Self-Service Page",
+      "category": "Web & Design",
+      "status": "Shipped",
+      "status_as_of": "2026-12-15",
+      "shipped": "2026-11-30",
+      "lang": "HTML/JavaScript",
+      "tagline": "Designed one branded email signature for the whole agency and a portal page where each person picks their name, previews it and copies it into Outlook.",
+      "topics": [
+        "email-signature",
+        "html-email",
+        "outlook",
+        "brand-standards",
+        "javascript",
+        "click-to-call",
+        "self-service",
+        "insurance-operations"
+      ],
+      "repo": null,
+      "visibility": "public",
+      "page": null,
+      "detail": {
+        "problem": "The agency had no shared signature standard, and carrier-managed Microsoft 365 blocks the add-ins that normally deploy one. Signatures pasted into Outlook also broke in ways that differ between the classic and new apps.",
+        "solution": "Built one signature design and a self-service page on the staff portal. Each person picks their name, sees a live preview and copies a finished signature, then pastes it into Outlook. The HTML was rebuilt for the Word engine that classic Outlook uses, and phone links go through a small page on the agency website so they still dial from the new Outlook.",
+        "highlights": [
+          "Published to the staff portal on 2026-11-30 with a signature for all 21 people on the roster at launch, install steps and light/dark mode",
+          "Solved a new-Outlook limitation: its signature editor strips telephone links on paste, so numbers link to a web page that hands the call to the phone app and dials only approved agency numbers",
+          "Rebuilt for classic Outlook (v2.0, 2026-12-15): table-only layout, fixed widths, styles on every text run and link, and no emoji, because Word ignores inherited and most spacing CSS",
+          "Checked by pasting copied signatures into Word, the engine behind the classic Outlook signature editor, before publishing",
+          "No image hosting needed: headshots and logo are embedded in the page"
+        ],
+        "stack": [
+          "HTML email (table layout)",
+          "JavaScript (Clipboard API)",
+          "Google Sites",
+          "WordPress",
+          "PowerShell + Word (paste tests)"
+        ],
+        "metrics": [
+          {
+            "value": "21",
+            "label": "staff signatures at launch"
+          },
+          {
+            "value": "2",
+            "label": "Outlook versions supported (classic and new)"
+          },
+          {
+            "value": "0",
+            "label": "add-ins required"
+          }
+        ],
+        "flow": [
+          {
+            "label": "Staff portal page",
+            "note": "pick your name"
+          },
+          {
+            "label": "Live preview",
+            "note": "photo, title, contact lines"
+          },
+          {
+            "label": "Copy signature",
+            "note": "rich HTML to clipboard"
+          },
+          {
+            "label": "Outlook",
+            "note": "classic or new"
+          },
+          {
+            "label": "Call page",
+            "note": "approved numbers only"
+          }
+        ],
+        "notes": [
+          "Staff names, photos and phone numbers are not shown."
+        ],
+        "impact": "Gives every client email the same branding, contact details and confidentiality notice, and lets staff set up their own signature without an IT visit or an add-in.",
+        "competencies": [
+          {
+            "skill": "HTML email engineering",
+            "evidence": "Table-based signature that holds its layout in the Word rendering engine used by classic Outlook."
+          },
+          {
+            "skill": "Troubleshooting",
+            "evidence": "Traced broken layouts and dead phone links to specific behavior in each Outlook version and designed around both."
+          },
+          {
+            "skill": "Brand standards",
+            "evidence": "One approved design with consistent logo, contact lines, links and confidentiality notice."
+          },
+          {
+            "skill": "Self-service IT",
+            "evidence": "Pick, preview, copy and paste page with install steps on the staff portal."
+          }
+        ],
+        "keywords": [
+          "HTML Email",
+          "Email Signature Management",
+          "Microsoft Outlook",
+          "Brand Standards",
+          "JavaScript",
+          "Click-to-Call",
+          "Self-Service IT",
+          "WordPress"
+        ]
+      },
+      "demo": null,
+      "preview_img": null,
+      "source": "none",
+      "last_activity": "2026-12-15"
+    },
+    {
       "name": "website-outreach-pipeline",
       "title": "Local Website Outreach Pipeline",
       "status": "In Progress",
@@ -2959,13 +3078,97 @@
         "label": "Q4 2026",
         "start": "2026-10-01",
         "end": "2026-12-31",
-        "total": 54,
-        "new": 5,
-        "improvements": 49,
+        "total": 66,
+        "new": 6,
+        "improvements": 60,
         "current": true,
-        "pct_elapsed": 89,
-        "as_of": "2026-12-21",
+        "pct_elapsed": 91,
+        "as_of": "2026-12-23",
         "items": [
+          {
+            "date": "2026-12-23",
+            "name": "uw-triage",
+            "title": "UW Triage Engine + Board",
+            "kind": "improvement",
+            "note": "v2.42 one-click Slack reminder to the assigned agent; v2.43 cards can be closed as no action needed or client completed without a log entry"
+          },
+          {
+            "date": "2026-12-21",
+            "name": "filegate",
+            "title": "FileGate — Naming Compliance Auditor + AI Intake",
+            "kind": "improvement",
+            "note": "Intake engine v1.6 to v1.6.2: uploads no longer wait in a parked queue; each is matched to an existing client folder, given a new one, or filed to a marked pending-review folder; staff names are never taken as the client"
+          },
+          {
+            "date": "2026-12-21",
+            "name": "uw-triage",
+            "title": "UW Triage Engine + Board",
+            "kind": "improvement",
+            "note": "v2.41 every emailed attachment, of any file type, is filed and linked on its card, with an alert when one is missing"
+          },
+          {
+            "date": "2026-12-15",
+            "name": "email-signature-standard",
+            "title": "Staff Email Signature Standard + Self-Service Page",
+            "kind": "improvement",
+            "note": "v2.0 rebuilt so signatures paste correctly into classic Outlook"
+          },
+          {
+            "date": "2026-11-30",
+            "name": "uw-triage",
+            "title": "UW Triage Engine + Board",
+            "kind": "improvement",
+            "note": "v2.39 follow-up action buttons with due dates, Slack alerts and an on-time measure; v2.40 intake guards: possible duplicates always go to a person, and an alert fires when the AI reader stops reading"
+          },
+          {
+            "date": "2026-11-30",
+            "name": "email-signature-standard",
+            "title": "Staff Email Signature Standard + Self-Service Page",
+            "kind": "new",
+            "note": "Shipped"
+          },
+          {
+            "date": "2026-11-25",
+            "name": "it-department",
+            "title": "Establishing the Agency IT Department",
+            "kind": "improvement",
+            "note": "Security review of all 14 internal Apps Script projects; maintenance functions on four live web apps restricted to the script owner, with no change for staff"
+          },
+          {
+            "date": "2026-11-25",
+            "name": "uw-triage",
+            "title": "UW Triage Engine + Board",
+            "kind": "improvement",
+            "note": "v2.36 fast boot (page, code and data in one trip) and steady scrolling during refreshes; v2.37 completed and archived cards load on request, cutting the first load by 70%"
+          },
+          {
+            "date": "2026-11-24",
+            "name": "team-resources",
+            "title": "Team Resources Portal + Quick-Launch Hub",
+            "kind": "improvement",
+            "note": "Team page: accountability charts refreshed to the November 2026 version"
+          },
+          {
+            "date": "2026-11-24",
+            "name": "uw-triage",
+            "title": "UW Triage Engine + Board",
+            "kind": "improvement",
+            "note": "v2.35.2 automatic retry for stalled read-only server calls, so one stuck request no longer leaves a blank board"
+          },
+          {
+            "date": "2026-11-18",
+            "name": "remote-print-server",
+            "title": "PrintHub — Browser Print Portal",
+            "kind": "improvement",
+            "note": "Reliability fixes: a watchdog restarts the relay automatically after an outage caused by a nightly reboot (2026-11-16); the print agent now runs with no visible window"
+          },
+          {
+            "date": "2026-11-17",
+            "name": "uw-triage",
+            "title": "UW Triage Engine + Board",
+            "kind": "improvement",
+            "note": "v2.35 open-card visibility fix: every open card now appears in a lane, so the header count always equals the board; stranded cards repaired"
+          },
           {
             "date": "2026-11-12",
             "name": "training-program",
